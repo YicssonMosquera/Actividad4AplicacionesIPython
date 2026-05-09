@@ -121,9 +121,9 @@ app.layout = html.Div([
 # ==========================================================
 
 if __name__ == "__main__":
-
+    port = int(os.environ.get("PORT", 8050))  # Render asigna el puerto
     app.run(
-        host="127.0.0.1",
-        port=8050,
+        host="0.0.0.0",
+        port=port,
         debug=False
     )
