@@ -1,8 +1,11 @@
 # Dashboard de Mortalidad en Colombia - 2019
 
+# Presentado por:
+Victor Lopez y Yicsson Mosquera
+
 ## Introducción del Proyecto
 
-El presente proyecto corresponde al desarrollo de una aplicación web dinámica orientada al análisis visual de datos de mortalidad en Colombia durante el año 2019. La aplicación fue desarrollada utilizando el lenguaje de programación Python junto con las librerías Dash y Plotly, permitiendo construir visualizaciones interactivas que facilitan la exploración y comprensión de grandes volúmenes de información estadística.
+El presente proyecto corresponde al desarrollo de una aplicación web dinámica orientada al análisis visual de datos de mortalidad en Colombia durante el año 2019. La aplicación fue desarrollada utilizando el lenguaje de programación Python junto con las librerías Dash, Plotly, Pandas, Openpyxl y Gunicorn permitiendo construir visualizaciones interactivas que facilitan la exploración y comprensión de grandes volúmenes de información estadística.
 
 La solución implementada permite analizar patrones demográficos, regionales y sociales relacionados con la mortalidad en Colombia mediante gráficos dinámicos, tablas interactivas y representaciones visuales intuitivas.
 
@@ -30,8 +33,8 @@ Proyecto_Mortalidad/
 ├── README.md
 │
 ├── assets/
-│   └── style.css
-│
+│   ├── style.css
+│   └── capturas
 └── data/
     ├── Anexo1.NoFetal2019_CE_15-03-23.xlsx
     ├── Anexo2.CodigosDeMuerte_CE_15-03-23.xlsx
@@ -61,6 +64,10 @@ Archivo utilizado por Render para ejecutar correctamente la aplicación web.
 ### `assets/style.css`
 Archivo encargado de personalizar la apariencia visual de la aplicación mediante estilos CSS.
 
+### `assets/capturas`
+Carpeta encarga de tener todas las capturas de pantallas realizadas de los graficos
+
+
 ### `data/`
 Carpeta donde se almacenan los archivos Excel utilizados para el análisis de datos.
 
@@ -88,7 +95,6 @@ El desarrollo de la aplicación se realizó utilizando las siguientes herramient
 - Plotly
 - Pandas
 - Visual Studio Code
-- Git
 - GitHub
 - Render
 
@@ -99,13 +105,13 @@ El desarrollo de la aplicación se realizó utilizando las siguientes herramient
 ## Clonar el Repositorio
 
 ```bash
-git clone https://github.com/USUARIO/dashboard-mortalidad-colombia.git
+git clone https://github.com/YicssonMosquera/Actividad4AplicacionesIPython.git
 ```
 
 ## Ingresar al Proyecto
 
 ```bash
-cd dashboard-mortalidad-colombia
+cd Actividad4AplicacionesIPython
 ```
 
 ## Instalar Dependencias
@@ -153,13 +159,13 @@ gunicorn app:server
 
 8. Despliegue automático de la aplicación.
 
----
+https://actividad4aplicacionesipython.onrender.com/
 
 # Visualizaciones y Resultados
 
 ## Mapa de Mortalidad por Departamento
 
-[ESPACIO PARA CAPTURA]
+![mapa mortalidad ](assets/capturas/mapa.png)
 
 El mapa permite identificar la distribución total de muertes en los diferentes departamentos de Colombia durante el año 2019. Se evidencian concentraciones más altas en departamentos con mayor densidad poblacional.
 
@@ -167,7 +173,7 @@ El mapa permite identificar la distribución total de muertes en los diferentes 
 
 ## Gráfico de Líneas - Muertes por Mes
 
-[ESPACIO PARA CAPTURA]
+![grafico de lineas ](assets/capturas/graficoLineas.png)
 
 La visualización permite observar el comportamiento mensual de la mortalidad en Colombia, facilitando la identificación de incrementos o disminuciones durante determinados periodos del año.
 
@@ -175,7 +181,7 @@ La visualización permite observar el comportamiento mensual de la mortalidad en
 
 ## Gráfico de Barras - Ciudades Más Violentas
 
-[ESPACIO PARA CAPTURA]
+![grafico de barras ](assets/capturas/graficoBarras.png)
 
 El gráfico muestra las cinco ciudades con mayor cantidad de homicidios asociados al código X95, correspondiente a agresiones con armas de fuego.
 
@@ -183,7 +189,7 @@ El gráfico muestra las cinco ciudades con mayor cantidad de homicidios asociado
 
 ## Gráfico Circular - Ciudades con Menor Mortalidad
 
-[ESPACIO PARA CAPTURA]
+![grafico circular ](assets/capturas/graficoCircular.png)
 
 La visualización presenta las diez ciudades con menor índice de mortalidad reportado durante el año 2019.
 
@@ -191,7 +197,7 @@ La visualización presenta las diez ciudades con menor índice de mortalidad rep
 
 ## Tabla de Principales Causas de Muerte
 
-[ESPACIO PARA CAPTURA]
+![tabla ](assets/capturas/tabla.png)
 
 La tabla interactiva permite identificar las principales causas de muerte reportadas en Colombia, organizadas de mayor a menor frecuencia.
 
@@ -199,7 +205,7 @@ La tabla interactiva permite identificar las principales causas de muerte report
 
 ## Gráfico de Barras Apiladas - Mortalidad por Sexo
 
-[ESPACIO PARA CAPTURA]
+![grafico de barras aplicadas](assets/capturas/barrasAplicada.png)
 
 El gráfico permite comparar el total de muertes entre hombres y mujeres en cada departamento del país, evidenciando diferencias significativas entre géneros.
 
@@ -207,7 +213,7 @@ El gráfico permite comparar el total de muertes entre hombres y mujeres en cada
 
 ## Histograma de Grupos de Edad
 
-[ESPACIO PARA CAPTURA]
+![histograma ](assets/capturas/histograma.png)
 
 La visualización permite analizar cómo se distribuyen las muertes según los diferentes grupos etarios definidos por el DANE, identificando etapas de vida con mayores niveles de mortalidad.
 
