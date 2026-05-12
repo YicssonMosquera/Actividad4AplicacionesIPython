@@ -1,37 +1,43 @@
 # ==========================================================
-# CARGA Y LIMPIEZA DE DATOS
+# IMPORTACIÓN DE LIBRERÍAS
 # ==========================================================
 
 import pandas as pd
 
 # ==========================================================
-# CARGA DE ARCHIVOS
+# CARGA ARCHIVO PRINCIPAL DE MORTALIDAD
 # ==========================================================
 
 mortalidad = pd.read_excel(
     "data/Anexo1.NoFetal2019_CE_15-03-23.xlsx"
 )
 
-codigos = pd.read_excel(
+# ==========================================================
+# CARGA CATÁLOGO DE CAUSAS DE MUERTE
+# ==========================================================
+
+codigos_muerte = pd.read_excel(
     "data/Anexo2.CodigosDeMuerte_CE_15-03-23.xlsx"
+    
 )
 
-municipios = pd.read_excel(
+# ==========================================================
+# MOSTRAR COLUMNAS REALES DEL ARCHIVO
+# ==========================================================
+
+print("\nCOLUMNAS ARCHIVO CAUSAS DE MUERTE:\n")
+
+print(codigos_muerte.columns)
+# ==========================================================
+# CARGA DIVIPOLA
+# ==========================================================
+
+divipola = pd.read_excel(
     "data/Divipola_CE_.xlsx"
 )
 
 # ==========================================================
-# LIMPIEZA DE COLUMNAS
-# ==========================================================
-
-mortalidad.columns = mortalidad.columns.str.strip()
-
-codigos.columns = codigos.columns.str.strip()
-
-municipios.columns = municipios.columns.str.strip()
-
-# ==========================================================
-# NOMBRE DE MESES
+# NOMBRES DE LOS MESES
 # ==========================================================
 
 meses = {
@@ -51,64 +57,69 @@ meses = {
 
 }
 
-mortalidad["MES_NOMBRE"] = mortalidad["MES"].map(meses)
+mortalidad["MES_NOMBRE"] = (
+    mortalidad["MES"]
+    .map(meses)
+)
 
 # ==========================================================
-# SEXO
+# NOMBRES SEXO
 # ==========================================================
 
-sexo_map = {
+sexo = {
 
-    1: "Masculino",
-    2: "Femenino"
+    1: "Hombre",
+    2: "Mujer"
 
 }
 
-mortalidad["SEXO_NOMBRE"] = mortalidad["SEXO"].map(sexo_map)
+mortalidad["SEXO_NOMBRE"] = (
+    mortalidad["SEXO"]
+    .map(sexo)
+)
 
 # ==========================================================
-# CLASIFICACIÓN DE EDADES
+# CLASIFICACIÓN GRUPOS ETARIOS
 # ==========================================================
 
-def clasificar_edad(codigo):
+def clasificar_edad(valor):
 
-    if 0 <= codigo <= 4:
+    if 0 <= valor <= 4:
         return "Mortalidad neonatal"
 
-    elif 5 <= codigo <= 6:
+    elif 5 <= valor <= 6:
         return "Mortalidad infantil"
 
-    elif 7 <= codigo <= 8:
+    elif 7 <= valor <= 8:
         return "Primera infancia"
 
-    elif 9 <= codigo <= 10:
+    elif 9 <= valor <= 10:
         return "Niñez"
 
-    elif codigo == 11:
+    elif valor == 11:
         return "Adolescencia"
 
-    elif 12 <= codigo <= 13:
+    elif 12 <= valor <= 13:
         return "Juventud"
 
-    elif 14 <= codigo <= 16:
+    elif 14 <= valor <= 16:
         return "Adultez temprana"
 
-    elif 17 <= codigo <= 19:
+    elif 17 <= valor <= 19:
         return "Adultez intermedia"
 
-    elif 20 <= codigo <= 24:
+    elif 20 <= valor <= 24:
         return "Vejez"
 
-    elif 25 <= codigo <= 28:
-        return "Longevidad / Centenarios"
+    elif 25 <= valor <= 28:
+        return "Longevidad"
 
-    elif codigo == 29:
+    else:
         return "Edad desconocida"
 
-    return "Sin categoría"
+mortalidad["GRUPO_EDAD_NOMBRE"] = (
 
+    mortalidad["GRUPO_EDAD1"]
+    .apply(clasificar_edad)
 
-mortalidad["GRUPO_EDAD_NOMBRE"] = mortalidad[
-    "GRUPO_EDAD1"
-].apply(clasificar_edad)
-print(mortalidad.columns)
+)

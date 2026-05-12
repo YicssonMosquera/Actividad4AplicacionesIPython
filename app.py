@@ -4,6 +4,7 @@
 
 from dash import Dash, html, dcc
 from dash.dash_table import DataTable
+import os
 
 from graficos import (
     mapa_departamentos,
@@ -30,7 +31,10 @@ server = app.server
 app.layout = html.Div([
 
     html.H1(
-        "Dashboard Mortalidad en Colombia - 2019",
+        "Dashboard Mortalidad en Colombia" \
+        "- Elaborado por: Victor Lopez y Yicsson Mosquera"
+        "- Maestria en Inteligencia Artificial - Universidad de la Salle-  Aplicaciones 1",
+        
         style={
             "textAlign": "center"
         }
